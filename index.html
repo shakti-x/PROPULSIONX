@@ -1,120 +1,217 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><title>PropulsionX</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231F47E8' stroke-width='6'%3E%3Cpolyline points='9,19 24,6 39,19'/%3E%3Cpolyline points='9,31 24,18 39,31' opacity='.6'/%3E%3Cpolyline points='9,43 24,30 39,43' opacity='.3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: one narrow column. Header, short intro, project cards, one small form, footer links. */
+/* Layout: light page between two dark launch bands. The hero pairs the headline with a 3-2-1 chevron countdown (the logo's three arrows light up one by one, then lift off). Sections read as mission stages. */
 :root{
-  --bg:#F3F5FA; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#55627A; --line:#D3DAE8;
-  --accent:#1F47E8; --accent-ink:#FFFFFF; --mark:#FFE14D; --mark-ink:#0E1A2B;
+  --bg:#F2F5FB; --surface:#FFFFFF; --ink:#0B1220; --muted:#4F5B72; --line:#D2DAE9;
+  --accent:#1F47E8; --accent-ink:#FFFFFF; --flame:#FF5A1F; --live:#0E7A4B;
+  --space:#E8EEFB; --space-2:#DDE6F8; --on-space:#0B1220; --on-space-muted:#44516B; --space-line:#BCC9E5;
+  --lit:#1F47E8; --unlit:#8A99B8; --flame-ink:#B83A08; --dots:rgba(11,18,32,.07);
+  --pad-top:#FFFFFF; --pad-bot:#F1F5FD; --last-bg:#FFEFE6; --last-line:#FFC9AF; --last-ink:#0B1220; --last-muted:#4F5B72;
   --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --f-body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A111D; --surface:#111B2C; --ink:#E8EDF7; --muted:#9AA7BD; --line:#26344D;
-    --accent:#7C9CFF; --accent-ink:#0A111D; color-scheme:dark;
+    --bg:#0A101C; --surface:#111A2B; --ink:#E8EDF7; --muted:#9AA7BD; --line:#24334F;
+    --accent:#7C9CFF; --accent-ink:#0A101C; --live:#4ADE9A; --space:#060A12; --space-2:#0E1627;
+    --on-space:#EAF0FA; --on-space-muted:#A3B0C7; --space-line:#27365A; --lit:#7C9CFF; --unlit:#5A6E9C; --flame-ink:#FF5A1F;
+    --dots:rgba(234,240,250,.09); --pad-top:#0E1627; --pad-bot:#060A12; --last-bg:#060A12; --last-line:#27365A; --last-ink:#EAF0FA; --last-muted:#A3B0C7;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A111D; --surface:#111B2C; --ink:#E8EDF7; --muted:#9AA7BD; --line:#26344D;
-  --accent:#7C9CFF; --accent-ink:#0A111D; color-scheme:dark;
+  --bg:#0A101C; --surface:#111A2B; --ink:#E8EDF7; --muted:#9AA7BD; --line:#24334F;
+  --accent:#7C9CFF; --accent-ink:#0A101C; --live:#4ADE9A; --space:#060A12; --space-2:#0E1627;
+  --on-space:#EAF0FA; --on-space-muted:#A3B0C7; --space-line:#27365A; --lit:#7C9CFF; --unlit:#5A6E9C; --flame-ink:#FF5A1F;
+  --dots:rgba(234,240,250,.09); --pad-top:#0E1627; --pad-bot:#060A12; --last-bg:#060A12; --last-line:#27365A; --last-ink:#EAF0FA; --last-muted:#A3B0C7;
+  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
 .wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.space :focus-visible{outline-color:var(--flame)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance}
 
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+/* header */
 .bar{background:var(--bg)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:10px;font:700 1.2rem var(--f-display);letter-spacing:-.02em;text-decoration:none;min-height:44px}
-.brand i{width:12px;height:12px;background:var(--accent);box-shadow:4px 4px 0 var(--mark)}
-.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.logo{display:block;flex:none;width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:5;stroke-linejoin:miter}
+.wm{font:700 1.3rem/1 var(--f-display);letter-spacing:-.02em;white-space:nowrap}
+.wm .lt{font-weight:500}
+.wm .x{font-weight:800;color:var(--accent)}
+.nav{display:flex;gap:4px;margin-left:auto;margin-right:8px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;font-weight:500;font-size:.95rem;text-decoration:none}
+.nav a:hover{background:var(--surface)}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;cursor:pointer}
 .icon-btn:hover{border-color:var(--ink)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 1rem var(--f-body);text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 1rem var(--f-body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink);filter:none}
-
-.hero{padding-block:clamp(28px,6vw,64px) clamp(36px,6vw,56px)}
-h1{font-weight:800;font-size:clamp(2.3rem,6.4vw,4.4rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
-.hl{background:var(--mark);color:var(--mark-ink);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.25rem);max-width:54ch;margin-bottom:28px}
+.btn.flame,.send .btn:not(.ghost){background:var(--flame);border-color:var(--flame);color:#0B1220}
+.space .btn.ghost,.send .btn.ghost{color:var(--on-space);border-color:var(--space-line)}
+.space .btn.ghost:hover,.send .btn.ghost:hover{border-color:var(--on-space)}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 
-section{padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
-h2{font-weight:700;font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.02em;margin-bottom:20px}
-.sub{color:var(--muted);margin:-8px 0 20px;max-width:56ch}
+/* hero */
+.space{background:var(--space);color:var(--on-space);border-block:1px solid var(--space-line)}
+.hero{background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:26px 26px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+.tick{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;font:500 .78rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-space-muted)}
+.tick i{width:8px;height:8px;border-radius:50%;background:var(--flame)}
+h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:20px}
+.lead{color:var(--on-space-muted);font-size:clamp(1.05rem,1.8vw,1.22rem);max-width:50ch;margin-bottom:28px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
-.card h3{font-size:1.3rem;letter-spacing:-.015em}
+.pad{min-width:0;overflow:hidden;padding:18px 22px 24px;border:1px solid var(--space-line);border-radius:6px;background:linear-gradient(180deg,var(--pad-top),var(--pad-bot))}
+.pad-head{display:flex;justify-content:space-between;gap:12px;font:500 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-space-muted)}
+.pad-head b{font-weight:500;color:var(--lit)}
+.rise{margin-top:26px}
+.stack{display:grid;gap:10px;width:150px;margin-inline:auto}
+.stage{position:relative;height:46px;color:var(--lit)}
+.num{position:absolute;right:calc(100% + 22px);top:50%;transform:translateY(-50%);width:36px;text-align:right;font:500 2rem/1 var(--f-mono);color:inherit}
+.chev{display:block;width:150px;height:46px;fill:none;stroke:currentColor;stroke-width:12;stroke-linejoin:miter}
+.exhaust{width:44px;height:64px;margin:6px auto 0;background:linear-gradient(180deg,var(--flame),rgba(255,90,31,0));clip-path:polygon(8% 0,92% 0,50% 100%);opacity:.9;transform-origin:top center}
+.cap{margin-top:14px;text-align:center;font:800 clamp(1.5rem,3vw,2.1rem)/1.1 var(--f-display);letter-spacing:-.02em}
+.cap em{font-style:normal;color:var(--flame-ink)}
+
+@media (prefers-reduced-motion:no-preference){
+  .tick i{animation:pulse 1.8s ease-in-out infinite}
+  .stage{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:linear}
+  .sa{animation-name:litA}.sb{animation-name:litB}.sc{animation-name:litC}
+  .rise{animation:rise 7s cubic-bezier(.4,0,.2,1) infinite}
+  .exhaust{animation:burn 7s ease-out infinite}
+}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes litA{0%,6%{color:var(--unlit)}10%,86%{color:var(--flame)}95%,100%{color:var(--unlit)}}
+@keyframes litB{0%,26%{color:var(--unlit)}30%,86%{color:var(--flame)}95%,100%{color:var(--unlit)}}
+@keyframes litC{0%,46%{color:var(--unlit)}50%,86%{color:var(--flame)}95%,100%{color:var(--unlit)}}
+@keyframes rise{0%,60%{transform:translateY(0)}74%,86%{transform:translateY(-18px)}95%,100%{transform:translateY(0)}}
+@keyframes burn{0%,58%{opacity:0;transform:scaleY(.15)}66%{opacity:1;transform:scaleY(1)}86%{opacity:1;transform:scaleY(1.15)}95%,100%{opacity:0;transform:scaleY(.15)}}
+
+.bt{display:flex;flex-direction:column;gap:4px}
+.btag{font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.btag em{font-style:normal;color:var(--flame-ink)}
+.btn.flame:hover{box-shadow:0 0 0 4px rgba(255,90,31,.28);filter:none}
+.telem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--space-line)}
+.tm{display:grid;gap:5px;min-width:0;align-content:start}
+.tm .k{font:500 .68rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-space-muted)}
+.tm .v{font:500 1.05rem var(--f-mono);color:var(--on-space);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauge{height:4px;background:var(--space-line);border-radius:2px;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:var(--flame)}
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--flame);z-index:50}
+.alt{display:none}
+@media (min-width:1240px){
+  .alt{display:flex;flex-direction:column;align-items:center;gap:12px;position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15}
+  .alt-line{position:relative;display:block;width:2px;height:180px;background:var(--line)}
+  .alt-line i{position:absolute;left:50%;bottom:calc(var(--p,0) * 100%);width:12px;height:12px;border-top:3px solid var(--flame);border-left:3px solid var(--flame);transform:translate(-50%,40%) rotate(45deg)}
+  .alt-txt{font:500 .68rem var(--f-mono);letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero{animation:drift 12s linear infinite}
+}
+@keyframes drift{to{background-position:0 -26px}}
+
+/* sections */
+.sec{padding-block:clamp(40px,6vw,76px)}
+.sec + .sec{border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:10px;font:500 .78rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--flame)}
+h2{font-weight:700;font-size:clamp(1.7rem,3.8vw,2.6rem);line-height:1.08;letter-spacing:-.025em;margin-bottom:24px}
+.sub{color:var(--muted);margin:-10px 0 22px;max-width:58ch}
+
+/* missions */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px dashed var(--line);font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:7px;color:var(--live)}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.card h3{font-size:1.35rem;letter-spacing:-.015em}
 .card p{color:var(--muted)}
-.card a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-weight:600;color:var(--accent);text-underline-offset:3px}
+.card ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 11px;border:1px solid var(--line);border-radius:999px;font:500 .78rem var(--f-mono);color:var(--muted)}
+.card a.open{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent);text-underline-offset:3px}
 
+.about{max-width:62ch;margin-bottom:16px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.items>div{background:var(--surface);padding:20px;min-width:0}
+.items h3{font-size:1.08rem;margin-bottom:4px}
+.items p{color:var(--muted);font-size:.95rem}
+
+/* launch stages */
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;padding:18px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.steps li::before{content:"Stage " counter(s);display:block;margin-bottom:10px;font:500 .74rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:.95rem}
+.steps li:last-child{background:var(--last-bg);border-color:var(--last-line);color:var(--last-ink)}
+.steps li:last-child::before{content:"Stage 4 · Liftoff";color:var(--flame-ink)}
+.steps li:last-child span{color:var(--last-muted)}
+.cost{max-width:62ch;color:var(--muted)}
+.cost b{color:var(--ink);font-weight:600}
+
+/* mission control form */
+.start-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 form{display:grid;gap:16px;min-width:0}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
 label{font-weight:600;font-size:.95rem}
-input,textarea,select{width:100%;font:400 1rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 12px}
+input,textarea,select{width:100%;font:400 1rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:11px 12px}
 textarea{resize:vertical;min-height:110px}
 input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:0}
 ::placeholder{color:var(--muted);opacity:.8}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.note{font-size:.9rem;color:var(--muted)}
-.note b{color:var(--ink);font-weight:600;user-select:all;overflow-wrap:anywhere}
-.ai{display:grid;gap:10px;padding:16px;border:1px solid var(--accent);border-radius:8px;background:var(--surface)}
+.send{display:grid;gap:14px;min-width:0;align-content:start;padding:22px;border:1px solid var(--space-line);border-radius:6px;background:var(--space);color:var(--on-space)}
+.send .mono{font:500 .74rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-space-muted)}
+.send h3{font-size:1.3rem;letter-spacing:-.01em;margin-top:-6px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#mailLink{grid-column:1/-1}
+.note{font-size:.9rem;color:var(--on-space-muted)}
+.note b{color:var(--on-space);font-weight:600;user-select:all;overflow-wrap:anywhere}
+.ai{display:grid;gap:10px;padding:16px;border:1px solid var(--space-line);border-radius:4px;background:var(--space-2)}
 .ai-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:.95rem}
-.ai-status{font-size:.88rem;color:var(--muted)}
+.ai-status{font-size:.88rem;color:var(--on-space-muted)}
 
-footer{border-top:1px solid var(--line);padding-block:32px 40px}
-.foot-note{margin-top:16px;font-size:.88rem;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:.92rem;text-decoration:none}
-.chip:hover{border-color:var(--ink)}
+/* footer */
+.foot{padding-block:44px 48px}
+.foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.foot-brand .logo{width:48px;height:48px;stroke:var(--lit)}
+.foot-brand .wm{font-size:1.7rem}
+.foot-brand .wm .x{color:var(--lit)}
+.foot-tag{margin-top:8px;color:var(--on-space-muted);font:500 1rem var(--f-display)}
+.foot-tag em{font-style:normal;color:var(--flame-ink)}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--space-line);border-radius:999px;background:var(--space-2);color:var(--on-space);font-weight:500;font-size:.92rem;text-decoration:none}
+.chip:hover{border-color:var(--on-space)}
+.foot-note{margin-top:20px;font:400 .8rem var(--f-mono);color:var(--on-space-muted)}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:500;font-size:.92rem;max-width:calc(100vw - 32px);transition:opacity .2s,transform .2s;z-index:40}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-weight:500;font-size:.92rem;max-width:calc(100vw - 32px);transition:opacity .2s,transform .2s;z-index:40}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-.nav{display:flex;gap:4px;margin-left:auto;margin-right:8px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;font-weight:500;font-size:.95rem;text-decoration:none}
-.nav a:hover{background:var(--surface)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;color:var(--muted)}
-.card ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px}
-.about{max-width:62ch;margin-bottom:16px}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.items>div{background:var(--surface);padding:18px;min-width:0}
-.items h3{font-size:1.05rem;margin-bottom:4px}
-.items p{color:var(--muted);font-size:.95rem}
-.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;counter-reset:s}
-.steps li{counter-increment:s;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mark);color:var(--mark-ink);font-weight:700;font-size:.85rem;margin-bottom:8px}
-.steps b{display:block;margin-bottom:2px}
-.steps span{color:var(--muted);font-size:.95rem}
-.cost{max-width:62ch;color:var(--muted)}
-.cost b{color:var(--ink);font-weight:600}
-.start-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.send{display:grid;gap:14px;min-width:0;align-content:start;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.send h3{font-size:1.2rem;letter-spacing:-.01em}
-.send .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-#mailLink{grid-column:1/-1}
 @media (min-width:900px){
   .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-bottom:1px solid var(--line)}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
   .send{position:sticky;top:96px}
-  section[id]{scroll-margin-top:72px}
+  .sec[id]{scroll-margin-top:72px}
 }
-@media (max-width:899px){.start-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:899px){
+  .hero-grid,.start-grid{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:560px){
   .row{grid-template-columns:minmax(0,1fr)}
   .top{flex-wrap:wrap;row-gap:0}
@@ -123,13 +220,14 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
   .hero .links .btn{flex:1 1 auto}
   .hero .links .btn:first-child{flex-basis:100%}
   .send{padding:18px}
+  .pad{padding:16px 14px 20px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.toast{transition:none}}
 </style>
 
 <header class="bar">
   <div class="wrap top">
-    <a class="brand" href="#top"><i aria-hidden="true"></i>PropulsionX</a>
+    <a class="brand" href="#top" aria-label="PropulsionX, back to top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polyline points="9,19 24,6 39,19"/><polyline points="9,31 24,18 39,31" opacity=".6"/><polyline points="9,43 24,30 39,43" opacity=".3"/></svg><span class="bt"><span class="wm"><span class="lt">Propulsion</span><span class="x">X</span></span><span class="btag">3, 2, 1, <em>Liftoff.</em></span></span></a>
     <nav class="nav" aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#build">Services</a>
@@ -141,22 +239,46 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
   </div>
 </header>
 
-<div class="wrap">
-  <main id="top">
-    <div class="hero">
-      <h1>Websites and software, <span class="hl">built by Shakti</span>.</h1>
-      <p class="lead">See what I have made. If you want your own website, tell me your idea. It is free or low cost.</p>
-      <div class="links">
-        <a class="btn" href="#start">Get a website</a>
-        <a class="btn ghost" href="https://github.com/shakti-x" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/shakti-08034b30a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<main>
+  <section class="space hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tick"><i aria-hidden="true"></i>Open for new projects</p>
+        <h1>Websites and software, built by Shakti.</h1>
+        <p class="lead">See what I have made. If you want your own website, tell me your idea. It is free or low cost.</p>
+        <div class="links">
+          <a class="btn flame" href="#start">Get a website</a>
+          <a class="btn ghost" href="https://github.com/shakti-x" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/shakti-08034b30a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="pad-head"><span>Countdown</span><b id="tStatus">Standby</b></div>
+        <div class="rise" aria-hidden="true">
+          <div class="stack">
+            <div class="stage sa"><span class="num">3</span><svg class="chev" viewBox="0 0 150 46"><polyline points="8,40 75,8 142,40"/></svg></div>
+            <div class="stage sb"><span class="num">2</span><svg class="chev" viewBox="0 0 150 46"><polyline points="8,40 75,8 142,40"/></svg></div>
+            <div class="stage sc"><span class="num">1</span><svg class="chev" viewBox="0 0 150 46"><polyline points="8,40 75,8 142,40"/></svg></div>
+            <div class="exhaust"></div>
+          </div>
+        </div>
+        <p class="cap">3, 2, 1, <em>Liftoff.</em></p>
+        <div class="telem" aria-hidden="true">
+          <div class="tm"><span class="k">Clock</span><span class="v" id="tClock">T&#8722;3</span></div>
+          <div class="tm"><span class="k">Thrust</span><span class="v"><span id="tThrust">0</span>%</span><div class="gauge"><i id="tBar"></i></div></div>
+          <div class="tm"><span class="k">Altitude</span><span class="v"><span id="tAlt">0</span> m</span></div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <section id="projects">
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Mission log</div>
       <h2>Projects</h2>
       <div class="grid">
         <article class="card">
+          <div class="card-top"><span>Mission 01</span><span class="status"><i aria-hidden="true"></i>Live</span></div>
           <h3>Wordmaala</h3>
           <p>A reading companion for learning English vocabulary. Made for people who read in English and want the meaning in Hindi.</p>
           <ul>
@@ -166,9 +288,10 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
             <li>Study wall for notes, with light and dark themes</li>
           </ul>
           <div class="tags"><span class="tag">Web app</span><span class="tag">Vocabulary</span><span class="tag">Hindi + English</span></div>
-          <a href="https://owndictionary.vercel.app/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
+          <a class="open" href="https://owndictionary.vercel.app/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
         </article>
         <article class="card">
+          <div class="card-top"><span>Mission 02</span><span class="status"><i aria-hidden="true"></i>Live</span></div>
           <h3>My Portfolio</h3>
           <p>My personal portfolio site. It shows my skills, experience and achievements, with links to GitHub, LinkedIn and LeetCode.</p>
           <ul>
@@ -176,18 +299,24 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
             <li>Experience in B2B outreach and event hosting</li>
           </ul>
           <div class="tags"><span class="tag">Portfolio</span></div>
-          <a href="https://shakti-portfolio-x.vercel.app/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
+          <a class="open" href="https://shakti-portfolio-x.vercel.app/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="about">
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="eyebrow">Pilot</div>
       <h2>About</h2>
       <p class="about">I am Shakti. I build websites and web apps. I code in C, C++ and Java, and I also have experience in B2B outreach, client management and event hosting, so I can talk to you in plain language and build what you actually need.</p>
       <div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Full-stack</span><span class="tag">Problem solving</span><span class="tag">Client management</span></div>
-    </section>
+    </div>
+  </section>
 
-    <section id="build">
+  <section class="sec" id="build">
+    <div class="wrap">
+      <div class="eyebrow">Payloads</div>
       <h2>What I can build for you</h2>
       <div class="items">
         <div><h3>Business website</h3><p>Pages for what you offer, your contact details and your location.</p></div>
@@ -195,9 +324,12 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
         <div><h3>Landing page</h3><p>One page to promote a product, service or event.</p></div>
         <div><h3>Small web app</h3><p>A simple tool, such as a tracker or a word lookup.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="how">
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="eyebrow">Launch sequence</div>
       <h2>How it works</h2>
       <ol class="steps">
         <li><b>Send your idea</b><span>Fill in the form below. Rough notes are fine.</span></li>
@@ -206,56 +338,64 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
         <li><b>It goes live</b><span>Hosted on a free service.</span></li>
       </ol>
       <p class="cost"><b>Cost:</b> a simple site is free. A bigger site costs a small fee that we agree first. A custom domain name, if you want one, is bought separately.</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="start">
+  <section class="sec" id="start">
+    <div class="wrap">
+      <div class="eyebrow">Mission control</div>
       <h2>Get your own website</h2>
       <p class="sub">Tell me about your business and your idea. I will reply by email.</p>
       <div class="start-grid">
-      <form id="briefForm" autocomplete="off" novalidate>
-        <div class="row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" data-f="name" type="text"></div>
-          <div class="field"><label for="f-email">Your email</label><input id="f-email" data-f="email" type="email" inputmode="email"></div>
-        </div>
-        <div class="row">
-          <div class="field"><label for="f-business">Your business</label><input id="f-business" data-f="business" type="text" placeholder="Example: Home bakery"></div>
-          <div class="field"><label for="f-type">What do you need?</label>
-            <select id="f-type" data-f="type"><option value="">Choose one</option><option>Business website</option><option>Portfolio</option><option>Landing page</option><option>Web app</option><option>Not sure yet</option></select></div>
-        </div>
-        <div class="field"><label for="f-idea">Your idea</label><textarea id="f-idea" data-f="idea" placeholder="What should the website do? Who will use it?"></textarea></div>
-        <div class="row">
-          <div class="field"><label for="f-budget">Budget</label>
-            <select id="f-budget" data-f="budget"><option value="">Choose one</option><option>Free only</option><option>Minimal cost</option><option>Not sure yet</option></select></div>
-          <div class="field"><label for="f-timeline">When do you need it?</label>
-            <select id="f-timeline" data-f="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>In 2 to 4 weeks</option><option>No rush</option></select></div>
-        </div>
-      </form>
-
-      <aside class="send">
-        <h3>Send your brief</h3>
-        <div class="actions">
-          <a class="btn" id="mailLink" href="#">Send by email</a>
-          <button class="btn ghost" id="copyBrief" type="button">Copy brief</button>
-          <button class="btn ghost" id="aiBtn" type="button" hidden>Improve with AI</button>
-          <button class="btn ghost" id="copyPrompt" type="button">Copy AI prompt</button>
-        </div>
-
-        <div class="ai" id="aiPanel" hidden>
-          <div class="ai-status" id="aiStatus" role="status"></div>
-          <div class="ai-text" id="aiText"></div>
-          <div class="actions">
-            <button class="btn" id="aiUse" type="button" disabled>Use this</button>
-            <button class="btn ghost" id="aiClose" type="button">Dismiss</button>
+        <form id="briefForm" autocomplete="off" novalidate>
+          <div class="row">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" data-f="name" type="text"></div>
+            <div class="field"><label for="f-email">Your email</label><input id="f-email" data-f="email" type="email" inputmode="email"></div>
           </div>
-        </div>
+          <div class="row">
+            <div class="field"><label for="f-business">Your business</label><input id="f-business" data-f="business" type="text" placeholder="Example: Home bakery"></div>
+            <div class="field"><label for="f-type">What do you need?</label>
+              <select id="f-type" data-f="type"><option value="">Choose one</option><option>Business website</option><option>Portfolio</option><option>Landing page</option><option>Web app</option><option>Not sure yet</option></select></div>
+          </div>
+          <div class="field"><label for="f-idea">Your idea</label><textarea id="f-idea" data-f="idea" placeholder="What should the website do? Who will use it?"></textarea></div>
+          <div class="row">
+            <div class="field"><label for="f-budget">Budget</label>
+              <select id="f-budget" data-f="budget"><option value="">Choose one</option><option>Free only</option><option>Minimal cost</option><option>Not sure yet</option></select></div>
+            <div class="field"><label for="f-timeline">When do you need it?</label>
+              <select id="f-timeline" data-f="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>In 2 to 4 weeks</option><option>No rush</option></select></div>
+          </div>
+        </form>
 
-        <p class="note">This page does not send anything by itself. If the email button does nothing, copy the brief and email it to <b id="emailText">edushaktix@gmail.com</b>. No AI here? Copy the AI prompt, paste it in any AI chat, then paste the answer into Your idea.</p>
-      </aside>
+        <aside class="send">
+          <span class="mono">Transmission</span>
+          <h3>Send your brief</h3>
+          <div class="actions">
+            <a class="btn" id="mailLink" href="#">Send by email</a>
+            <button class="btn ghost" id="copyBrief" type="button">Copy brief</button>
+            <button class="btn ghost" id="aiBtn" type="button" hidden>Improve with AI</button>
+            <button class="btn ghost" id="copyPrompt" type="button">Copy AI prompt</button>
+          </div>
+          <div class="ai" id="aiPanel" hidden>
+            <div class="ai-status" id="aiStatus" role="status"></div>
+            <div class="ai-text" id="aiText"></div>
+            <div class="actions">
+              <button class="btn" id="aiUse" type="button" disabled>Use this</button>
+              <button class="btn ghost" id="aiClose" type="button">Dismiss</button>
+            </div>
+          </div>
+          <p class="note">This page does not send anything by itself. If the email button does nothing, copy the brief and email it to <b id="emailText">edushaktix@gmail.com</b>. No AI here? Copy the AI prompt, paste it in any AI chat, then paste the answer into Your idea.</p>
+        </aside>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer>
+<footer class="space foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><polyline points="9,19 24,6 39,19"/><polyline points="9,31 24,18 39,31" opacity=".6"/><polyline points="9,43 24,30 39,43" opacity=".3"/></svg>
+      <div><span class="wm"><span class="lt">Propulsion</span><span class="x">X</span></span><p class="foot-tag">3, 2, 1, <em>Liftoff.</em></p></div>
+    </div>
     <div class="links">
       <a class="chip" id="footMail" href="mailto:edushaktix@gmail.com">edushaktix@gmail.com</a>
       <a class="chip" href="https://github.com/shakti-x" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -263,10 +403,12 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
       <a class="chip" href="https://shakti-portfolio-x.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
     </div>
     <p class="foot-note" id="legal">PropulsionX</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="alt" aria-hidden="true"><span class="alt-line"><i></i></span><span class="alt-txt" id="altTxt">ALT 0%</span></div>
 
 <script>
 (function(){
@@ -392,6 +534,60 @@ footer{border-top:1px solid var(--line);padding-block:32px 40px}
     if (ctrl) ctrl.abort();
     aiPanel.hidden = true;
   });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var $=function(s){return document.querySelector(s);};
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll = ascent: progress bar and altimeter */
+  var altTxt=$("#altTxt"), ticking=false;
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+    root.style.setProperty("--p",p.toFixed(4));
+    if(altTxt) altTxt.textContent="ALT "+Math.round(p*100)+"%";
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+  window.addEventListener("resize",onScroll);
+  onScroll();
+
+  /* demo telemetry, kept in step with the 7 second countdown animation */
+  var clock=$("#tClock"), thrust=$("#tThrust"), bar=$("#tBar"), alt=$("#tAlt"), status=$("#tStatus");
+  if(!clock||!thrust||!bar||!alt||!status) return;
+  if(reduce){ status.textContent="Ready"; return; }
+  var LOOP=7000, anim=null, t0=performance.now(), last="";
+  function ease(x){ x=x<0?0:x>1?1:x; return x*x*(3-2*x); }
+  function findAnim(){
+    try{ var r=$(".rise"); var a=r&&r.getAnimations?r.getAnimations():[]; anim=a.length?a[0]:null; }catch(e){ anim=null; }
+  }
+  function frame(){
+    if(!anim) findAnim();
+    var t=(anim&&anim.currentTime!=null)?Number(anim.currentTime)%LOOP:(performance.now()-t0)%LOOP;
+    var c="T\u22123", s="Standby", th=0, al=0, d;
+    if(t<2100){ c="T\u22123"; s=t<700?"Standby":"Counting"; }
+    else if(t<3500){ c="T\u22122"; s="Counting"; }
+    else if(t<4200){ c="T\u22121"; s="Ignition"; th=ease((t-3500)/700)*100; }
+    else if(t<6650){
+      d=(t-4200)/1000; c="T+"+d.toFixed(1); s="Liftoff";
+      th=t<6000?100:100*(1-ease((t-6000)/650));
+      al=Math.round(140*d*d);
+    }
+    th=Math.round(th);
+    var key=c+"|"+s+"|"+th+"|"+al;
+    if(key===last) return;
+    last=key;
+    clock.textContent=c; status.textContent=s;
+    thrust.textContent=th; bar.style.width=th+"%";
+    alt.textContent=al.toLocaleString("en-US");
+  }
+  frame();
+  setInterval(frame,100);
 })();
 </script>
 </body></html>
